@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+    <title>Weather App</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Weather display container -->
+        <div class="app-container">
+            <!-- Search section -->
+            <div class="search-container">
+            <input id="search-box" type="text" placeholder="Enter city name" />
+            <button id="search-button"><span class="material-symbols-outlined">
+search
+</span></button>
+        </div>
+
+        <!-- Weater information display section -->
+        <div class="info-container">
+            <!-- Temperature and city name -->
+            <div class="temp-container">
+                <img src="./images/icon.png"/>
+                <h1 id="temp">22°C</h1>
+                <h1 id="city-name">City Name</h1>
+            </div>
+
+            <!-- Humidity and wind speed display section -->
+            <div class="other-info-container">
+                <!-- Box for displaying humidity -->
+                <div class="box">
+                    <img src="./images/humidity.png"/>
+                    <div class="other-info">
+                        <h2 id="humidity">22%</h2>
+                        <span>Humidity</span>
+                    </div>
+                </div>
+
+                <!-- box for displaying wind speed -->
+                <div class="box">
+                    <img src="./images/wind-speed.png"/>
+                    <div class="other-info">
+                        <h2 id="wind-speed">22%</h2>
+                        <span>Wind Speed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</body>
+</html>
