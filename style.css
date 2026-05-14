@@ -7,7 +7,8 @@
 
 .container {
     width:100%;
-    height:100vh;
+    min-height:100vh;
+    height: 100%;
     background-color: black;
     display: flex;
     justify-content: center;
@@ -20,7 +21,7 @@
     max-width: 400px;
     width:90%;
     padding:35px;
-    background: linear-gradient(135deg, rgb(27, 218, 202), rgb(103, 103, 248));
+    background: linear-gradient(to right, rgb(1, 201, 184), rgb(31, 102, 255));
     border-radius:5px;
     display: flex;
     flex-direction: column;
@@ -57,6 +58,7 @@
     padding:15px;
     font-size:16px;
     background-color: white;
+    cursor: pointer;
 }
 
 /* Weather information section */
@@ -64,14 +66,13 @@
 .info-container {
     display: flex;
     flex-direction: column;
-   
+    display: none;
     color:white;
     gap:40px;
 }
 
 .temp-container{
     text-align: center;
-
 }
 
 .info-container img {
