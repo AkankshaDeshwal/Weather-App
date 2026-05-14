@@ -99,3 +99,11 @@
 .box img {
     width:50px;
 }
+
+/* Error display section */
+.error-display {
+    display: none;
+    color:rgb(144, 0, 0);
+    text-align: left;
+    padding:10px;
+}

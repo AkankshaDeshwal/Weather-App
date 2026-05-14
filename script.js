@@ -16,6 +16,9 @@ const weatherIcon = document.getElementById('weather-icon')
 const humidity = document.getElementById('humidity')
 const windSpeed = document.getElementById('wind-speed')
 
+// Error display
+const errorDisplay = document.querySelector('.error-display')
+
 function getWeatherIcon(condition) {
     if (condition === 'Clouds'){
         return './images/clouds.png'
@@ -32,18 +35,37 @@ function getWeatherIcon(condition) {
     else if (condition === 'Rain'){
         return './images/rain.png'
     }
+    else if (condition === 'Haze'){
+        return './images/haze.png'
+    }
     else {
         return './images/unknown.png'
     }
 }
 
 async function getWeatherInfo(api) {
+    
+    
     const response = await fetch(api)
-    const data = await response.json()
+    
 
-    console.log(data)
+    
 
-    temp.innerText = Math.round(data.main.temp) + '°C';
+    if (response.status == 404) {
+        console.log('error occure')
+        errorDisplay.style.display = 'block'
+        errorDisplay.innerHTML = `Please enter a valid city!`
+        infoContainer.style.display = 'none';
+    }
+    else if (response.status == 400){
+        errorDisplay.style.display = 'block'
+        errorDisplay.innerHTML = `Please enter a valid city!`
+        infoContainer.style.display = 'none';
+    }
+    else {
+        const data = await response.json()
+        console.log(data)
+        temp.innerText = Math.round(data.main.temp) + '°C';
     cityName.innerText = data.name;
     humidity.innerText = data.main.humidity + '%';
     windSpeed.innerText = data.wind.speed + ' km/hr';
@@ -51,6 +73,12 @@ async function getWeatherInfo(api) {
     weatherIcon.src = getWeatherIcon(data.weather[0].main)
 
     infoContainer.style.display = 'flex';
+    errorDisplay.style.display = 'none'
+    }
+
+    
+    
+    
 }
 
 //search for weather details when search-button is clicked
